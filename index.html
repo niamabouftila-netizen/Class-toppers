@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClassStopper — Réussite scolaire par niveau</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --accent-soft: #eff6ff;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: none;
+      border: none;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    main {
+      flex: 1;
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 32px 20px 48px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .kicker {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 0.96rem;
+      max-width: 680px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .card-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .card-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .card-footer {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--surface-alt);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 40px;
+      padding: 0 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--surface-alt);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-sm {
+      height: 34px;
+      padding: 0 12px;
+      font-size: 0.8rem;
+    }
+
+    .section-nav {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      padding: 7px 11px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .tab-btn:not(.active):hover {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      color: var(--text);
+      background: #ffffff;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid var(--accent);
+      border-color: transparent;
+    }
+
+    label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .form-row {
+      margin-bottom: 14px;
+    }
+
+    .result-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+    }
+
+    .step-item {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+
+    .timer-display {
+      font-size: 4rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+      margin: 18px 0;
+      letter-spacing: -0.03em;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .goal-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .goal-item:last-child {
+      border-bottom: none;
+    }
+
+    .goal-item.done .goal-title {
+      text-decoration: line-through;
+      color: #94a3b8;
+    }
+
+    .chat-box {
+      height: 340px;
+      overflow-y: auto;
+      padding: 16px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .msg {
+      max-width: 85%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      white-space: pre-line;
+    }
+
+    .msg-user {
+      align-self: flex-end;
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .msg-bot {
+      align-self: flex-start;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .chat-form {
+      display: flex;
+      gap: 8px;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 18px 20px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <button type="button" class="brand" id="brandBtn">ClassStopper</button>
+      <div class="header-actions">
+        <span class="muted" id="headerLevelLabel">Aucun niveau choisi</span>
+        <button type="button" class="btn btn-sm hidden" id="changeLevelBtn">Changer de niveau</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ÉCRAN 1 : CHOIX DU NIVEAU -->
+    <section id="screenLevels">
+      <p class="kicker">Espace élève</p>
+      <h1>Quel est votre niveau scolaire ?</h1>
+      <p class="lead">
+        Choisissez votre niveau pour ouvrir les six rubriques adaptées (leçons, méthodes, révisions, concentration, astuces, organisation) et l'assistant dédié aux programmes.
+      </p>
+      <div class="grid-2" id="levelsGrid"></div>
+    </section>
+
+    <!-- ÉCRAN 2 : HUB DES 6 SECTIONS DU NIVEAU -->
+    <section id="screenHub" class="hidden">
+      <div class="card" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px;">
+        <div>
+          <p class="kicker" id="hubCycle"></p>
+          <h1 id="hubTitle"></h1>
+          <p class="lead" id="hubDesc"></p>
+        </div>
+        <button type="button" class="btn" id="backToLevelsBtn">Tous les niveaux</button>
+      </div>
+
+      <div class="grid-3" id="sectionsGrid"></div>
+
+      <div class="card" style="margin-top:20px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px;">
+        <div>
+          <h3>Agent de discussion spécialisé dans les programmes</h3>
+          <p class="muted">Programmes scolaires, répartition des chapitres et plannings de révision selon vos matières.</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="openAgentFromHub">Ouvrir l'assistant programmes</button>
+      </div>
+    </section>
+
+    <!-- ÉCRAN 3 : VUE D'UNE SECTION PRÉCISE -->
+    <section id="screenSection" class="hidden">
+      <div class="section-nav">
+        <button type="button" class="btn btn-sm" id="backToHubBtn">Retour aux rubriques</button>
+        <div class="tabs" id="sectionTabs"></div>
+      </div>
+
+      <div id="sectionContent"></div>
+    </section>
+  </main>
+
+  <footer>ClassStopper — Méthodes d'étude, concentration et programmes scolaires.</footer>
+
+  <script>
+    const LEVELS_DATA = {
+      primaire6: {
+        id: "primaire6",
+        cycle: "Cycle primaire",
+        label: "6e année primaire",
+        desc: "Explications très simples, exemples du quotidien, courtes séances et bases solides avant le collège.",
+        subjects: ["Mathématiques", "Français", "Sciences / Éveil", "Histoire-Géographie", "Anglais"],
+        examples: [
+          { subject: "Mathématiques", topic: "Les fractions simples" },
+          { subject: "Français", topic: "Le passé composé" },
+          { subject: "Sciences / Éveil", topic: "Le cycle de l'eau" }
+        ],
+        learning: [
+          {
+            title: "01. Expliquer à un plus petit",
+            hint: "10 min",
+            summary: "Raconte la leçon avec des mots simples comme si tu l'expliquais à un élève de CE2.",
+            steps: ["Lis calmement le paragraphe.", "Ferme ton cahier et explique à voix haute.", "Rouvre uniquement sur les mots oubliés."]
+          },
+          {
+            title: "02. Transformer en petit dessin",
+            hint: "12 min",
+            summary: "Un schéma avec 3 boîtes et des flèches se retient deux fois plus vite qu'une longue page.",
+            steps: ["Écris le titre au milieu d'un brouillon.", "Dessine 3 ou 4 cases avec des mots-clés.", "Ajoute un exemple chiffré."]
+          },
+          {
+            title: "03. La règle des 3 questions",
+            hint: "5 min",
+            summary: "Demande-toi toujours : De quoi parle la leçon ? Quelle est la règle ? À quoi sert-elle en exercice ?",
+            steps: ["Réponds sans regarder le cahier.", "Vérifie dans la leçon."]
+          }
+        ],
+        revision: [
+          {
+            title: "01. Test de la feuille blanche",
+            hint: "15 min",
+            summary: "Écris tout ce dont tu te souviens avant de relire pour repérer ce qui manque.",
+            steps: ["Relis 5 min.", "Cache le cahier et écris sur brouillon.", "Complète en couleur ce qui a été oublié."]
+          },
+          {
+            title: "02. Petites cartes question / réponse",
+            hint: "10 min/jour",
+            summary: "La question d'un côté, la réponse courte de l'autre.",
+            steps: ["Prépare 6 cartes par chapitre.", "Teste-toi à voix haute.", "Revois les cartes ratées le lendemain."]
+          },
+          {
+            title: "03. Réviser en 3 passages courts",
+            hint: "3 × 15 min",
+            summary: "Mieux vaut 15 minutes trois jours différents que 45 minutes la veille.",
+            steps: ["Jour 1 : relire le soir même.", "Jour 3 : refaire 2 exercices.", "Veille : relire les points en couleur."]
+          }
+        ],
+        pomodoro: [
+          { name: "Pomodoro doux (20 / 5)", work: 20, rest: 5, rule: "20 min d'attention sans distraction, puis 5 min de pause pour boire de l'eau." },
+          { name: "Pomodoro chinois adapté (25 / 5)", work: 25, rest: 5, rule: "Choisis 1 seul exercice ou 1 seule leçon avant de démarrer. Fais un bilan rapide avant la pause." }
+        ],
+        focusAdvice: "En 6e année primaire, le cerveau reste au maximum de son attention pendant 20 à 25 minutes. Pose les écrans dans une autre pièce.",
+        hacks: [
+          { cat: "Organisation", title: "Préparer le cartable à 19h30", detail: "Vérifie l'emploi du temps la veille pour éviter le stress du matin." },
+          { cat: "En classe", title: "Mettre une étoile dans la marge", detail: "Marque tout point flou pendant l'explication et pose ta question juste après." },
+          { cat: "Devoirs", title: "Suivre la consigne avec le doigt", detail: "Souligne les verbes d'action (calcule, entoure, justifie) avant de commencer." },
+          { cat: "Mémoire", title: "Relire 10 min avant de dormir", detail: "Le sommeil aide naturellement à fixer ce que tu viens de revoir calmement." }
+        ],
+        starterGoals: [
+          "Revoir la leçon de maths + 2 exercices",
+          "Apprendre les mots de dictée",
+          "Préparer le cartable pour demain"
+        ],
+        programInfo: {
+          "Mathématiques": "1. Grands nombres et décimaux\n2. Fractions et pourcentages simples\n3. Opérations et résolution de problèmes\n4. Géométrie : droites, angles, périmètres et aires\n5. Proportionnalité et mesures",
+          "Français": "1. Classes grammaticales et fonctions (sujet, verbe, compléments)\n2. Conjugaison : présent, imparfait, futur, passé composé\n3. Orthographe grammaticale et accords\n4. Compréhension de textes et rédaction courte",
+          "Sciences / Éveil": "1. États de la matière et cycle de l'eau\n2. Le vivant : nutrition, chaînes alimentaires\n3. Énergie et circuits électriques simples\n4. La Terre dans le système solaire"
+        }
+      },
+      college: {
+        id: "college",
+        cycle: "Enseignement secondaire I",
+        label: "Collège (6e à 3e)",
+        desc: "Prise de notes structurée, méthode de démonstration, rappel actif et préparation des devoirs et du Brevet.",
+        subjects: ["Mathématiques", "Français", "Histoire-Géographie", "SVT", "Physique-Chimie", "Anglais"],
+        examples: [
+          { subject: "Mathématiques", topic: "Le théorème de Pythagore" },
+          { subject: "Physique-Chimie", topic: "La loi d'Ohm (U = R × I)" },
+          { subject: "Français", topic: "Les fonctions grammaticales COD / COI" }
+        ],
+        learning: [
+          {
+            title: "01. Méthode Cornell simplifiée",
+            hint: "15 min",
+            summary: "Colonne de gauche pour les mots-clés et questions, colonne de droite pour le cours.",
+            steps: ["Note le cours à droite.", "Écris une question d'examen en face à gauche.", "Cache la droite et réponds avec la gauche."]
+          },
+          {
+            title: "02. Schéma Donnée → Propriété → Conclusion",
+            hint: "20 min",
+            summary: "Indispensable en maths et sciences pour ne perdre aucun point de rédaction.",
+            steps: ["Repère ce que l'énoncé donne.", "Cite la règle exacte.", "Écris la conclusion avec l'unité."]
+          },
+          {
+            title: "03. Lecture en 3 passages",
+            hint: "15 min",
+            summary: "Survole d'abord titres et schémas avant de lire les détails.",
+            steps: ["2 min : titres et mots en gras.", "8 min : lecture attentive.", "5 min : résumé en 3 phrases."]
+          }
+        ],
+        revision: [
+          {
+            title: "01. Technique du Blurting",
+            hint: "20 min",
+            summary: "Écris tout ce que tu sais en 5 minutes chrono sans support, puis complète en rouge.",
+            steps: ["Relis 10 min.", "Écris tout sur feuille vierge pendant 5 min.", "Corrige en rouge ce qui manque."]
+          },
+          {
+            title: "02. Planning J+1, J+3, J+7",
+            hint: "30 min au total",
+            summary: "Revois le cours le lendemain, 3 jours plus tard puis 7 jours plus tard.",
+            steps: ["J+1 : 10 min de fiche.", "J+3 : 2 exercices sans cours.", "J+7 : auto-test express."]
+          },
+          {
+            title: "03. Carnet d'erreurs",
+            hint: "5 min / copie",
+            summary: "Note chaque erreur de devoir pour ne jamais refaire la même faute.",
+            steps: ["Classe l'erreur : cours, méthode ou étourderie.", "Écris la règle de vérification."]
+          }
+        ],
+        pomodoro: [
+          { name: "Pomodoro classique (25 / 5)", work: 25, rest: 5, rule: "25 min intenses puis 5 min de pause sans téléphone." },
+          { name: "Pomodoro chinois (35 / 7)", work: 35, rest: 7, rule: "Un bloc plus long pour finir un exercice complet sans couper la réflexion, suivi d'un bilan écrit de 2 lignes." }
+        ],
+        focusAdvice: "Au collège, la régularité bat l'intensité de dernière minute : 35 minutes sans téléphone valent mieux que 2 heures entrecoupées de messages.",
+        hacks: [
+          { cat: "Temps gagné", title: "Faire les devoirs le soir même", detail: "Le cours est encore frais en mémoire : tu mets deux fois moins de temps." },
+          { cat: "Notes", title: "Maximum 3 couleurs fixes", detail: "Bleu pour le texte, rouge pour les définitions, vert pour les exemples." },
+          { cat: "En classe", title: "Poser des questions précises", detail: "Indique exactement l'étape où tu bloques plutôt que « je n'ai pas compris »." },
+          { cat: "Contrôle", title: "Garder 5 minutes de relecture finale", detail: "Vérifie unités, signes et accords sujet-verbe avant de rendre la copie." }
+        ],
+        starterGoals: [
+          "Ficher le chapitre actuel de Maths",
+          "Faire 2 exercices type Brevet",
+          "Apprendre 15 mots d'anglais"
+        ],
+        programInfo: {
+          "Mathématiques": "1. Nombres relatifs, fractions et puissances\n2. Calcul littéral et équations du 1er degré\n3. Théorèmes de Pythagore et de Thalès, trigonométrie\n4. Fonctions linéaires et affines\n5. Statistiques et probabilités",
+          "Français": "1. Récit, autobiographie et poésie engagée\n2. Argumentation et presse\n3. Analyse grammaticale (subordonnées, valeurs des temps)\n4. Rédaction, dictée et compréhension type Brevet",
+          "Physique-Chimie": "1. Organisation de la matière (atomes, molécules, ions)\n2. Mouvements et forces\n3. Électricité : tension, intensité et loi d'Ohm\n4. Signaux sonores et lumineux"
+        }
+      },
+      lycee: {
+        id: "lycee",
+        cycle: "Enseignement secondaire II",
+        label: "Lycée (Seconde à Terminale)",
+        desc: "Rigueur conceptuelle, problématisation, entraînement sur annales et blocs profonds de concentration.",
+        subjects: ["Mathématiques", "Physique-Chimie", "Français / Philosophie", "SES / Histoire-Géo", "SVT"],
+        examples: [
+          { subject: "Mathématiques", topic: "Fonctions dérivées et variations" },
+          { subject: "Français / Philosophie", topic: "Problématiser une dissertation" },
+          { subject: "Physique-Chimie", topic: "La mole et les titrages" }
+        ],
+        learning: [
+          {
+            title: "01. Remonter aux principes premiers",
+            hint: "25 min",
+            summary: "Comprends la démonstration de base pour retrouver les formules sans tout apprendre par cœur.",
+            steps: ["Repère les 2 lois fondamentales du chapitre.", "Refais la démonstration clé.", "Teste sur un cas limite."]
+          },
+          {
+            title: "02. Grille de problématisation",
+            hint: "20 min",
+            summary: "Transforme un sujet de dissertation ou de SES en tension logique progressive.",
+            steps: ["Définis chaque terme du sujet.", "Formule le paradoxe (« A semble vrai, mais B... »).", "Construis 3 parties progressives."]
+          },
+          {
+            title: "03. Apprentissage entrelacé",
+            hint: "45 min",
+            summary: "Mélange 3 exercices de chapitres différents pour savoir choisir le bon outil le jour J.",
+            steps: ["Choisis 3 chapitres distincts.", "Identifie la méthode en 2 min avant de calculer.", "Résous sans aide."]
+          }
+        ],
+        revision: [
+          {
+            title: "01. Règle 20 % fiche / 80 % annales",
+            hint: "50 min",
+            summary: "Au lycée, on progresse en traitant des sujets chronométrés, pas en relisant le classeur.",
+            steps: ["Revois la fiche 10 min.", "Traite un sujet réel en temps limité.", "Analyse l'écart avec le barème."]
+          },
+          {
+            title: "02. Cycle J+1 / J+4 / J+10 / J+21",
+            hint: "45 min/semaine",
+            summary: "Garde tous les chapitres de spécialité actifs jusqu'au Baccalauréat.",
+            steps: ["J+1 : synthèse.", "J+4 : exercices sans cours.", "J+10 et J+21 : sujet de synthèse."]
+          },
+          {
+            title: "03. Audit de copie rigoureux",
+            hint: "20 min",
+            summary: "Repère les points perdus sur la forme : justifications, unités, chiffres significatifs.",
+            steps: ["Vérifie chaque hypothèse citée.", "Note les automatismes de vérification."]
+          }
+        ],
+        pomodoro: [
+          { name: "Pomodoro classique (25 / 5)", work: 25, rest: 5, rule: "Utile pour revoir des citations, flashcards ou un plan rapide." },
+          { name: "Pomodoro chinois profond (50 / 10)", work: 50, rest: 10, rule: "Bloc continu de 50 min pour entrer dans les problèmes complexes sans interruption. Mode avion obligatoire." }
+        ],
+        focusAdvice: "Les devoirs de lycée exigent au moins 45 à 50 minutes continues pour atteindre une vraie profondeur d'analyse. Utilise le Pomodoro chinois.",
+        hacks: [
+          { cat: "Stratégie", title: "Appliquer la règle 80/20", detail: "Maîtrise d'abord à 100 % les exercices fondamentaux qui font 80 % des points." },
+          { cat: "Épreuve", title: "Lire tout le sujet en 3 minutes", detail: "Repère les exercices rentables et répartis ton temps selon le barème." },
+          { cat: "Brouillon", title: "Ne jamais rédiger l'essai entier au brouillon", detail: "Note uniquement le plan, les arguments et citations puis rédige au propre." },
+          { cat: "Énergie", title: "Protéger 8 heures de sommeil avant un DS", detail: "La lucidité en calcul et rédaction dépend directement de ta récupération." }
+        ],
+        starterGoals: [
+          "Résoudre 2 exercices d'annales chronométrés",
+          "Construire un plan détaillé de dissertation",
+          "Revoir un chapitre d'il y a 3 semaines"
+        ],
+        programInfo: {
+          "Mathématiques": "1. Suites numériques et limites\n2. Dérivation, convexité et fonctions usuelles (exp, ln)\n3. Géométrie dans l'espace et vecteurs\n4. Probabilités conditionnelles et loi binomiale",
+          "Français / Philosophie": "1. Objets d'étude (poésie, théâtre, roman, littérature d'idées)\n2. Notions philosophiques (liberté, vérité, technique, justice, art)\n3. Méthodologie de la dissertation et du commentaire",
+          "Physique-Chimie": "1. Transformations acido-basiques et titrages\n2. Cinétique chimique\n3. Mécanique (lois de Newton, énergie)\n4. Ondes, diffraction et circuits RC"
+        }
+      }
+    };
+
+    const SECTIONS = [
+      { id: "lecon", num: "01", title: "Explication de leçon", desc: "Comprendre une notion simplement selon votre niveau." },
+      { id: "apprentissage", num: "02", title: "Méthodes d'apprentissage", desc: "Techniques intelligentes pour comprendre sans se décourager." },
+      { id: "revision", num: "03", title: "Méthodes de révision", desc: "Mémoriser durablement et planifier vos passages." },
+      { id: "concentration", num: "04", title: "Temps et concentration", desc: "Pomodoro classique et Pomodoro chinois adapté." },
+      { id: "astuces", num: "05", title: "Astuces et life hacks", desc: "Conseils pratiques du quotidien pour gagner du temps." },
+      { id: "organisation", num: "06", title: "Organisation et progrès", desc: "Suivre vos révisions et objectifs de travail." },
+      { id: "programmes", num: "Agent", title: "Agent des programmes", desc: "Questions et plannings sur les programmes scolaires." }
+    ];
+
+    let state = {
+      levelId: null,
+      sectionId: "hub",
+      goals: JSON.parse(localStorage.getItem("cs_goals_v1") || "{}"),
+      timerSeconds: 25 * 60,
+      timerRunning: false,
+      timerInterval: null,
+      activePresetIndex: 1,
+      chatHistory: []
+    };
+
+    const screenLevels = document.getElementById("screenLevels");
+    const screenHub = document.getElementById("screenHub");
+    const screenSection = document.getElementById("screenSection");
+    const headerLevelLabel = document.getElementById("headerLevelLabel");
+    const changeLevelBtn = document.getElementById("changeLevelBtn");
+
+    function saveGoals() {
+      localStorage.setItem("cs_goals_v1", JSON.stringify(state.goals));
+    }
+
+    function stopTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+      state.timerRunning = false;
+    }
+
+    function renderLevels() {
+      const grid = document.getElementById("levelsGrid");
+      grid.innerHTML = "";
+      Object.values(LEVELS_DATA).forEach((lvl) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "card-btn";
+
+        const top = document.createElement("div");
+        const k = document.createElement("p");
+        k.className = "kicker";
+        k.textContent = lvl.cycle;
+        const h = document.createElement("h2");
+        h.textContent = lvl.label;
+        const p = document.createElement("p");
+        p.className = "muted";
+        p.textContent = lvl.desc;
+        top.append(k, h, p);
+
+        const foot = document.createElement("div");
+        foot.className = "card-footer";
+        foot.textContent = "Ouvrir les rubriques de ce niveau";
+
+        btn.append(top, foot);
+        btn.onclick = () => selectLevel(lvl.id);
+        grid.appendChild(btn);
+      });
+    }
+
+    function selectLevel(levelId) {
+      stopTimer();
+      state.levelId = levelId;
+      state.sectionId = "hub";
+      const lvl = LEVELS_DATA[levelId];
+      if (!state.goals[levelId]) {
+        state.goals[levelId] = lvl.starterGoals.map((t, i) => ({
+          id: Date.now() + i,
+          title: t,
+          done: false
+        }));
+        saveGoals();
+      }
+      state.activePresetIndex = 1;
+      state.timerSeconds = lvl.pomodoro[1].work * 60;
+      state.chatHistory = [
+        {
+          role: "bot",
+          text: `Bonjour. Je suis l'assistant dédié aux programmes pour le niveau ${lvl.label}. Demandez-moi le programme d'une matière, une répartition des chapitres ou un planning de révision.`
+        }
+      ];
+      updateView();
+    }
+
+    function updateView() {
+      if (!state.levelId) {
+        screenLevels.classList.remove("hidden");
+        screenHub.classList.add("hidden");
+        screenSection.classList.add("hidden");
+        headerLevelLabel.textContent = "Aucun niveau choisi";
+        changeLevelBtn.classList.add("hidden");
+        return;
+      }
+
+      const lvl = LEVELS_DATA[state.levelId];
+      headerLevelLabel.textContent = lvl.label;
+      changeLevelBtn.classList.remove("hidden");
+      screenLevels.classList.add("hidden");
+
+      if (state.sectionId === "hub") {
+        screenHub.classList.remove("hidden");
+        screenSection.classList.add("hidden");
+        renderHub(lvl);
+      } else {
+        screenHub.classList.add("hidden");
+        screenSection.classList.remove("hidden");
+        renderSection(lvl);
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderHub(lvl) {
+      document.getElementById("hubCycle").textContent = lvl.cycle;
+      document.getElementById("hubTitle").textContent = `Espace ${lvl.label}`;
+      document.getElementById("hubDesc").textContent = lvl.desc;
+
+      const grid = document.getElementById("sectionsGrid");
+      grid.innerHTML = "";
+      SECTIONS.slice(0, 6).forEach((sec) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "card-btn";
+
+        const top = document.createElement("div");
+        const k = document.createElement("p");
+        k.className = "kicker";
+        k.textContent = `Rubrique ${sec.num}`;
+        const h = document.createElement("h3");
+        h.textContent = sec.title;
+        const p = document.createElement("p");
+        p.className = "muted";
+        p.textContent = sec.desc;
+        top.append(k, h, p);
+
+        const foot = document.createElement("div");
+        foot.className = "card-footer";
+        foot.textContent = "Ouvrir";
+
+        btn.append(top, foot);
+        btn.onclick = () => {
+          state.sectionId = sec.id;
+          updateView();
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderSection(lvl) {
+      const tabs = document.getElementById("sectionTabs");
+      tabs.innerHTML = "";
+      SECTIONS.forEach((sec) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "tab-btn" + (state.sectionId === sec.id ? " active" : "");
+        b.textContent = sec.num === "Agent" ? "Programmes" : `${sec.num}. ${sec.title.split(" ")[0]}`;
+        b.onclick = () => {
+          stopTimer();
+          state.sectionId = sec.id;
+          updateView();
+        };
+        tabs.appendChild(b);
+      });
+
+      const container = document.getElementById("sectionContent");
+      container.innerHTML = "";
+
+      if (state.sectionId === "lecon") renderLessonSection(container, lvl);
+      if (state.sectionId === "apprentissage") renderMethodsSection(container, lvl, "learning", "02 · Méthodes d'apprentissage", "Comprendre vite sans se décourager");
+      if (state.sectionId === "revision") renderMethodsSection(container, lvl, "revision", "03 · Méthodes de révision", "Relire et mémoriser efficacement");
+      if (state.sectionId === "concentration") renderTimerSection(container, lvl);
+      if (state.sectionId === "astuces") renderHacksSection(container, lvl);
+      if (state.sectionId === "organisation") renderGoalsSection(container, lvl);
+      if (state.sectionId === "programmes") renderAgentSection(container, lvl);
+    }
+
+    function buildExplanation(lvl, subject, topic) {
+      const t = topic.trim();
+      if (lvl.id === "primaire6") {
+        return {
+          summary: `En 6e année primaire, « ${t} » (${subject}) consiste à comprendre l'idée de base avec un exemple simple avant de retenir la règle.`,
+          steps: [
+            `1. Idée simple : demande-toi à quoi sert « ${t} » dans un exercice de ${subject}.`,
+            "2. Règle clé : repère la formule ou le mot le plus important dans ton cahier.",
+            "3. Application : essaie tout de suite sur un petit exemple chiffré ou une phrase courte."
+          ],
+          example: `Exemple : prends un cas concret de la vie de tous les jours lié à « ${t} », puis vérifie étape par étape sans sauter de calcul.`,
+          pitfall: "Piège à éviter : apprendre les mots par cœur sans comprendre à quel moment on utilise la règle."
+        };
+      }
+      if (lvl.id === "college") {
+        return {
+          summary: `Au collège, maîtriser « ${t} » (${subject}) demande de relier les données de l'énoncé à la propriété exacte du cours.`,
+          steps: [
+            `1. Données : identifie les informations connues dans l'exercice sur « ${t} ».`,
+            "2. Propriété : formule clairement la règle ou le théorème applicable.",
+            "3. Rédaction : écris le calcul ou l'argumentation avec les bonnes unités."
+          ],
+          example: `Application type en ${subject} : rédige d'abord « On sait que... », puis « D'après le cours sur ${t}... », puis la conclusion.`,
+          pitfall: "Piège à éviter : donner directement la réponse finale sans expliquer comment tu l'as trouvée."
+        };
+      }
+      return {
+        summary: `Au lycée, l'étude de « ${t} » (${subject}) repose sur la rigueur des hypothèses, la démonstration et la précision du vocabulaire.`,
+        steps: [
+          `1. Cadre et conditions : vérifie le domaine ou les hypothèses d'application de « ${t} ».`,
+          "2. Principe fondamental : relie la formule ou l'argument à sa démonstration.",
+          "3. Entraînement : applique la méthode sur un exercice chronométré type Bac."
+        ],
+        example: `Méthode d'examen en ${subject} : encadre d'abord l'expression littérale ou la problématique sur « ${t} » avant de passer aux détails.`,
+        pitfall: "Piège à éviter : oublier les conditions d'application ou les justifications attendues dans le barème."
+      };
+    }
+
+    function renderLessonSection(container, lvl) {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <p class="kicker">01 · Explication de leçon (${lvl.label})</p>
+        <h2>Expliquer une notion simplement</h2>
+        <p class="muted">Choisissez la matière, écrivez votre notion ou cliquez sur un exemple rapide.</p>
+      `;
+
+      const layout = document.createElement("div");
+      layout.className = "grid-2";
+
+      const form = document.createElement("form");
+      form.innerHTML = `
+        <div class="form-row">
+          <label for="expLevel">Changer de niveau rapidement</label>
+          <select id="expLevel"></select>
+        </div>
+        <div class="form-row">
+          <label for="expSubject">Matière</label>
+          <select id="expSubject"></select>
+        </div>
+        <div class="form-row">
+          <label for="expTopic">Notion à expliquer</label>
+          <input id="expTopic" type="text" placeholder="Ex. : Les fractions, Pythagore, la dérivée..." />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Expliquer pour ${lvl.label}</button>
+        <div id="expExamples" style="margin-top:12px; display:flex; flex-direction:column; gap:6px;"></div>
+      `;
+
+      const output = document.createElement("div");
+      output.className = "result-box";
+      output.innerHTML = `<p class="muted">Saisissez une notion à gauche pour afficher l'explication adaptée à votre niveau.</p>`;
+
+      layout.append(form, output);
+      card.appendChild(layout);
+      container.appendChild(card);
+
+      const expLevel = form.querySelector("#expLevel");
+      Object.values(LEVELS_DATA).forEach((item) => {
+        const opt = document.createElement("option");
+        opt.value = item.id;
+        opt.textContent = item.label;
+        if (item.id === lvl.id) opt.selected = true;
+        expLevel.appendChild(opt);
+      });
+      expLevel.onchange = () => {
+        selectLevel(expLevel.value);
+        state.sectionId = "lecon";
+        updateView();
+      };
+
+      const expSubject = form.querySelector("#expSubject");
+      lvl.subjects.forEach((s) => {
+        const opt = document.createElement("option");
+        opt.value = s;
+        opt.textContent = s;
+        expSubject.appendChild(opt);
+      });
+
+      const expTopic = form.querySelector("#expTopic");
+      const showResult = (subj, top) => {
+        const res = buildExplanation(lvl, subj, top);
+        output.innerHTML = "";
+        const h = document.createElement("h3");
+        h.textContent = `${top} (${subj} · ${lvl.label})`;
+        const sum = document.createElement("p");
+        sum.style.marginBottom = "10px";
+        sum.textContent = res.summary;
+        output.append(h, sum);
+
+        res.steps.forEach((st) => {
+          const d = document.createElement("div");
+          d.className = "step-item";
+          d.textContent = st;
+          output.appendChild(d);
+        });
+
+        const ex = document.createElement("div");
+        ex.className = "step-item";
+        ex.textContent = res.example;
+        const pit = document.createElement("div");
+        pit.className = "step-item";
+        pit.textContent = res.pitfall;
+        output.append(ex, pit);
+      };
+
+      const exBox = form.querySelector("#expExamples");
+      lvl.examples.forEach((ex) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "btn btn-sm";
+        b.style.justifyContent = "space-between";
+        b.textContent = `${ex.subject} · ${ex.topic}`;
+        b.onclick = () => {
+          expSubject.value = ex.subject;
+          expTopic.value = ex.topic;
+          showResult(ex.subject, ex.topic);
+        };
+        exBox.appendChild(b);
+      });
+
+      form.onsubmit = (e) => {
+        e.preventDefault();
+        if (expTopic.value.trim().length < 2) return;
+        showResult(expSubject.value, expTopic.value);
+      };
+    }
+
+    function renderMethodsSection(container, lvl, key, kickerText, titleText) {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `<p class="kicker">${kickerText} (${lvl.label})</p><h2>${titleText}</h2>`;
+
+      const grid = document.createElement("div");
+      grid.className = "grid-2";
+
+      lvl[key].forEach((m) => {
+        const item = document.createElement("div");
+        item.className = "card";
+        const h = document.createElement("h3");
+        h.textContent = `${m.title} (${m.hint})`;
+        const p = document.createElement("p");
+        p.className = "muted";
+        p.style.marginBottom = "10px";
+        p.textContent = m.summary;
+
+        const ol = document.createElement("ol");
+        ol.style.paddingLeft = "18px";
+        ol.style.fontSize = "0.88rem";
+        m.steps.forEach((st) => {
+          const li = document.createElement("li");
+          li.textContent = st;
+          ol.appendChild(li);
+        });
+
+        item.append(h, p, ol);
+        grid.appendChild(item);
+      });
+
+      card.appendChild(grid);
+      container.appendChild(card);
+    }
+
+    function renderTimerSection(container, lvl) {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <p class="kicker">04 · Temps et concentration (${lvl.label})</p>
+        <h2>Pomodoro classique et Pomodoro chinois</h2>
+        <p class="muted">${lvl.focusAdvice}</p>
+      `;
+
+      const layout = document.createElement("div");
+      layout.className = "grid-2";
+
+      const left = document.createElement("div");
+      left.className = "result-box";
+
+      const presetBar = document.createElement("div");
+      presetBar.style.display = "flex";
+      presetBar.style.gap = "8px";
+      presetBar.style.flexWrap = "wrap";
+
+      const display = document.createElement("div");
+      display.className = "timer-display";
+
+      const progress = document.createElement("div");
+      progress.className = "progress-bar";
+      const fill = document.createElement("div");
+      fill.className = "progress-fill";
+      progress.appendChild(fill);
+
+      const controls = document.createElement("div");
+      controls.style.display = "flex";
+      controls.style.gap = "8px";
+
+      const startBtn = document.createElement("button");
+      startBtn.type = "button";
+      startBtn.className = "btn btn-primary";
+      startBtn.style.flex = "1";
+
+      const resetBtn = document.createElement("button");
+      resetBtn.type = "button";
+      resetBtn.className = "btn";
+      resetBtn.textContent = "Réinitialiser";
+
+      controls.append(startBtn, resetBtn);
+      left.append(presetBar, display, progress, controls);
+
+      const right = document.createElement("div");
+      right.className = "card";
+      const ruleTitle = document.createElement("h3");
+      const ruleText = document.createElement("p");
+      ruleText.className = "muted";
+      right.append(ruleTitle, ruleText);
+
+      const refreshTimerUI = () => {
+        const preset = lvl.pomodoro[state.activePresetIndex];
+        const total = preset.work * 60;
+        const m = String(Math.floor(state.timerSeconds / 60)).padStart(2, "0");
+        const s = String(state.timerSeconds % 60).padStart(2, "0");
+        display.textContent = `${m}:${s}`;
+        fill.style.width = `${Math.round(((total - state.timerSeconds) / total) * 100)}%`;
+        startBtn.textContent = state.timerRunning ? "Pause" : "Démarrer";
+        ruleTitle.textContent = preset.name;
+        ruleText.textContent = preset.rule;
+      };
+
+      lvl.pomodoro.forEach((p, idx) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "btn btn-sm" + (state.activePresetIndex === idx ? " btn-primary" : "");
+        b.textContent = p.name;
+        b.onclick = () => {
+          stopTimer();
+          state.activePresetIndex = idx;
+          state.timerSeconds = p.work * 60;
+          renderTimerSectionRefresh();
+        };
+        presetBar.appendChild(b);
+      });
+
+      const renderTimerSectionRefresh = () => {
+        Array.from(presetBar.children).forEach((btn, i) => {
+          btn.className = "btn btn-sm" + (state.activePresetIndex === i ? " btn-primary" : "");
+        });
+        refreshTimerUI();
+      };
+
+      startBtn.onclick = () => {
+        if (state.timerRunning) {
+          stopTimer();
+          refreshTimerUI();
+        } else {
+          state.timerRunning = true;
+          refreshTimerUI();
+          state.timerInterval = setInterval(() => {
+            if (state.timerSeconds <= 1) {
+              stopTimer();
+              state.timerSeconds = 0;
+              refreshTimerUI();
+            } else {
+              state.timerSeconds -= 1;
+              refreshTimerUI();
+            }
+          }, 1000);
+        }
+      };
+
+      resetBtn.onclick = () => {
+        stopTimer();
+        state.timerSeconds = lvl.pomodoro[state.activePresetIndex].work * 60;
+        refreshTimerUI();
+      };
+
+      refreshTimerUI();
+      layout.append(left, right);
+      card.appendChild(layout);
+      container.appendChild(card);
+    }
+
+    function renderHacksSection(container, lvl) {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `<p class="kicker">05 · Astuces et life hacks (${lvl.label})</p><h2>Conseils pratiques du quotidien en classe</h2>`;
+
+      const grid = document.createElement("div");
+      grid.className = "grid-2";
+      lvl.hacks.forEach((h) => {
+        const item = document.createElement("div");
+        item.className = "card";
+        const cat = document.createElement("p");
+        cat.className = "kicker";
+        cat.textContent = h.cat;
+        const t = document.createElement("h3");
+        t.textContent = h.title;
+        const d = document.createElement("p");
+        d.className = "muted";
+        d.textContent = h.detail;
+        item.append(cat, t, d);
+        grid.appendChild(item);
+      });
+
+      card.appendChild(grid);
+      container.appendChild(card);
+    }
+
+    function renderGoalsSection(container, lvl) {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `<p class="kicker">06 · Organisation et progrès (${lvl.label})</p><h2>Suivre mes révisions et objectifs</h2>`;
+
+      const form = document.createElement("form");
+      form.style.display = "flex";
+      form.style.gap = "8px";
+      form.style.margin = "16px 0";
+
+      const input = document.createElement("input");
+      input.type = "text";
+      input.placeholder = "Ajouter un objectif de révision...";
+
+      const addBtn = document.createElement("button");
+      addBtn.type = "submit";
+      addBtn.className = "btn btn-primary";
+      addBtn.textContent = "Ajouter";
+      form.append(input, addBtn);
+
+      const summary = document.createElement("p");
+      summary.className = "muted";
+      summary.style.marginBottom = "10px";
+
+      const list = document.createElement("div");
+      list.className = "card";
+      list.style.padding = "0";
+
+      const drawGoals = () => {
+        const items = state.goals[lvl.id] || [];
+        const doneCount = items.filter((i) => i.done).length;
+        summary.textContent = `${doneCount} sur ${items.length} objectifs terminés`;
+        list.innerHTML = "";
+        items.forEach((g) => {
+          const row = document.createElement("div");
+          row.className = "goal-item" + (g.done ? " done" : "");
+
+          const left = document.createElement("label");
+          left.style.display = "flex";
+          left.style.alignItems = "center";
+          left.style.gap = "10px";
+          left.style.margin = "0";
+          left.style.cursor = "pointer";
+
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.checked = g.done;
+          cb.style.width = "16px";
+          cb.onchange = () => {
+            g.done = cb.checked;
+            saveGoals();
+            drawGoals();
+          };
+
+          const span = document.createElement("span");
+          span.className = "goal-title";
+          span.textContent = g.title;
+          left.append(cb, span);
+
+          const del = document.createElement("button");
+          del.type = "button";
+          del.className = "btn btn-sm";
+          del.textContent = "Supprimer";
+          del.onclick = () => {
+            state.goals[lvl.id] = items.filter((x) => x.id !== g.id);
+            saveGoals();
+            drawGoals();
+          };
+
+          row.append(left, del);
+          list.appendChild(row);
+        });
+      };
+
+      form.onsubmit = (e) => {
+        e.preventDefault();
+        const text = input.value.trim();
+        if (!text) return;
+        state.goals[lvl.id].unshift({ id: Date.now(), title: text, done: false });
+        input.value = "";
+        saveGoals();
+        drawGoals();
+      };
+
+      card.append(form, summary, list);
+      container.appendChild(card);
+      drawGoals();
+    }
+
+    function buildProgramReply(lvl, question) {
+      const q = question.toLowerCase();
+      const matchedSubject = Object.keys(lvl.programInfo).find((s) =>
+        q.includes(s.toLowerCase().split(" ")[0])
+      );
+
+      if (matchedSubject) {
+        return `Programme clé de ${matchedSubject} (${lvl.label}) :\n\n${lvl.programInfo[matchedSubject]}\n\nConseil de répartition : comptez 2 à 3 semaines par grand chapitre (semaine 1 compréhension, semaine 2 exercices, fin de chapitre fiche + rappel).`;
+      }
+
+      if (q.includes("planning") || q.includes("semaine") || q.includes("révision") || q.includes("organis")) {
+        return `Planning hebdomadaire conseillé (${lvl.label}) :\n\n• Lundi & Mercredi : matières scientifiques (1 bloc ${lvl.pomodoro[1].name})\n• Mardi & Jeudi : français, langues et histoire-géographie\n• Samedi matin : relecture des fiches de la semaine et 2 exercices sans cours\n• Dimanche : repos et préparation du cartable le soir`;
+      }
+
+      const isSchoolRelated = ["programme", "chapitre", "matière", "cours", "math", "français", "science", "histoire", "physique", "brevet", "bac", "contrôle", "trimestre"].some((kw) => q.includes(kw));
+      if (!isSchoolRelated) {
+        return `Je suis uniquement spécialisé dans les programmes scolaires, la répartition des chapitres et les plannings de révision pour ${lvl.label}. Demandez-moi par exemple le programme de Mathématiques ou un planning de révision sur une semaine.`;
+      }
+
+      const list = Object.entries(lvl.programInfo)
+        .map(([subj, content]) => `${subj} :\n${content}`)
+        .join("\n\n");
+      return `Aperçu des chapitres essentiels (${lvl.label}) :\n\n${list}`;
+    }
+
+    function renderAgentSection(container, lvl) {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <p class="kicker">Assistant spécialisé (${lvl.label})</p>
+        <h2>Agent de discussion dédié aux programmes scolaires</h2>
+        <p class="muted" style="margin-bottom:14px;">Posez vos questions sur les chapitres d'une matière, l'ordre du programme ou un planning de révision.</p>
+      `;
+
+      const quickRow = document.createElement("div");
+      quickRow.style.display = "flex";
+      quickRow.style.flexWrap = "wrap";
+      quickRow.style.gap = "8px";
+      quickRow.style.marginBottom = "14px";
+
+      const chatBox = document.createElement("div");
+      chatBox.className = "chat-box";
+
+      const form = document.createElement("form");
+      form.className = "chat-form";
+      const input = document.createElement("input");
+      input.type = "text";
+      input.placeholder = `Question sur un programme ou planning (${lvl.label})...`;
+      const sendBtn = document.createElement("button");
+      sendBtn.type = "submit";
+      sendBtn.className = "btn btn-primary";
+      sendBtn.textContent = "Envoyer";
+      form.append(input, sendBtn);
+
+      const drawChat = () => {
+        chatBox.innerHTML = "";
+        state.chatHistory.forEach((m) => {
+          const div = document.createElement("div");
+          div.className = "msg " + (m.role === "user" ? "msg-user" : "msg-bot");
+          div.textContent = m.text;
+          chatBox.appendChild(div);
+        });
+        chatBox.scrollTop = chatBox.scrollHeight;
+      };
+
+      const ask = (text) => {
+        state.chatHistory.push({ role: "user", text });
+        state.chatHistory.push({ role: "bot", text: buildProgramReply(lvl, text) });
+        drawChat();
+      };
+
+      [
+        `Programme de Mathématiques (${lvl.label})`,
+        "Propose un planning de révision sur la semaine",
+        `Chapitres de Français (${lvl.label})`
+      ].forEach((prompt) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "btn btn-sm";
+        b.textContent = prompt;
+        b.onclick = () => ask(prompt);
+        quickRow.appendChild(b);
+      });
+
+      form.onsubmit = (e) => {
+        e.preventDefault();
+        const text = input.value.trim();
+        if (!text) return;
+        input.value = "";
+        ask(text);
+      };
+
+      card.append(quickRow, chatBox, form);
+      container.appendChild(card);
+      drawChat();
+    }
+
+    document.getElementById("brandBtn").onclick = () => {
+      if (state.levelId) {
+        stopTimer();
+        state.sectionId = "hub";
+        updateView();
+      }
+    };
+
+    document.getElementById("changeLevelBtn").onclick = () => {
+      stopTimer();
+      state.levelId = null;
+      updateView();
+    };
+
+    document.getElementById("backToLevelsBtn").onclick = () => {
+      stopTimer();
+      state.levelId = null;
+      updateView();
+    };
+
+    document.getElementById("backToHubBtn").onclick = () => {
+      stopTimer();
+      state.sectionId = "hub";
+      updateView();
+    };
+
+    document.getElementById("openAgentFromHub").onclick = () => {
+      state.sectionId = "programmes";
+      updateView();
+    };
+
+    renderLevels();
+    updateView();
+  </script>
+</body>
+</html>
